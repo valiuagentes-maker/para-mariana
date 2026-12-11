@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a2148">
+<title>Ay, Mariana · Para Mariana</title>
+<meta name="description" content="Una canción que es solo tuya 🌻">
+<meta property="og:title" content="Para Mariana 🌻">
+<meta property="og:description" content="Una canción que es solo tuya">
+<meta property="og:image" content="https://valiuagentes-maker.github.io/para-mariana/cover.jpg">
+<meta property="og:type" content="music.song">
+<link rel="apple-touch-icon" href="cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--soft:rgba(255,255,255,.66);--track:rgba(255,255,255,.22);--yel:#f7be16}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#120d18}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;
+  background:linear-gradient(180deg,#3a2f63 0%,#2a2148 32%,#181224 62%,#0f0b14 100%)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.wrap{max-width:480px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.top svg{width:24px;height:24px;fill:#fff}
+.top .ctx{text-align:center;line-height:1.25}
+.top .ctx small{display:block;font-size:11px;color:var(--soft);letter-spacing:.02em}
+.top .ctx b{font-size:13px;font-weight:700}
+.art{margin:28px 0 30px;aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.paused .art img{transform:scale(.94)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.meta h1{margin:0;font-size:24px;font-weight:800;line-height:1.15}
+.meta p{margin:4px 0 0;color:var(--soft);font-size:16px}
+.heart{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.heart svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8}
+.heart.on svg{fill:var(--yel);stroke:var(--yel)}
+.prog{margin-top:22px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),var(--track) var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p,0%),var(--track) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:2px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.ctrl button{width:48px;height:48px;display:grid;place-items:center}
+.ctrl svg{width:28px;height:28px;fill:#fff}
+.ctrl .side svg{width:24px;height:24px}
+.ctrl .rep svg{fill:var(--soft)}.ctrl .rep.on svg{fill:var(--yel)}
+.ctrl .big{width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ctrl .big svg{width:32px;height:32px;fill:#120d18}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.row a{display:inline-flex;align-items:center;gap:8px;color:var(--soft);text-decoration:none;font-size:14px;min-height:44px}
+.row a svg{width:20px;height:20px;fill:currentColor}
+.err{display:none;margin-top:10px;font-size:14px;color:#ffd27a}
+.lyr{margin-top:26px;border-radius:14px;padding:18px 18px 22px;background:linear-gradient(160deg,#c9861a,#9a5a12)}
+.lyr h2{margin:0 0 12px;font-size:17px;font-weight:800}
+.lyr .sec{margin:0 0 16px}
+.lyr .lab{font-size:12px;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:2px}
+.lyr p{margin:0;white-space:pre-line;font-size:20px;font-weight:700;line-height:1.45;color:#fff}
+.lyr .ch p{color:#2a1605}
+.foot{text-align:center;color:var(--soft);font-size:14px;margin:26px 0 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="paused">
+<main class="wrap">
+  <div class="top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 8.6 12 14.2l5.6-5.6 1.4 1.4-7 7-7-7z"/></svg>
+    <div class="ctx"><small>REPRODUCIENDO PARA</small><b>Mariana 🌻</b></div>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+  </div>
+
+  <div class="art"><img src="cover.jpg" alt="Portada: un girasol bajo un cielo estrellado"></div>
+
+  <div class="meta">
+    <div><h1>Ay, Mariana</h1><p>Para Mariana · con amor, tu gordito</p></div>
+    <button class="heart" id="heart" aria-label="Me gusta" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.7-9.6-9.4C1 7.6 3.3 4 6.9 4c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.6 0 5.9 3.6 4.5 7.1-2 4.7-9.6 9.4-9.6 9.4z"/></svg></button>
+  </div>
+
+  <div class="prog">
+    <input type="range" id="seek" min="0" max="209" step="0.1" value="0" aria-label="Posición de la canción">
+    <div class="times"><span id="cur">0:00</span><span id="dur">3:29</span></div>
+  </div>
+
+  <div class="ctrl">
+    <button class="side rep" id="rep" aria-label="Repetir" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
+    <button id="back" aria-label="Retroceder 10 segundos"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button class="big" id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+    <button id="fwd" aria-label="Adelantar 10 segundos"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button>
+    <a class="side" id="dl2" href="ay-mariana.mp3" download="Ay, Mariana.mp3" aria-label="Descargar" style="width:48px;height:48px;display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:#fff"><path d="M11 4h2v9.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 18h14v2H5z"/></svg></a>
+  </div>
+
+  <div class="row">
+    <a href="ay-mariana.mp3" download="Ay, Mariana.mp3"><svg viewBox="0 0 24 24"><path d="M11 4h2v9.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 18h14v2H5z"/></svg>Descargar canción</a>
+    <a href="#letra">Ver letra</a>
+  </div>
+  <p class="err" id="err">No se pudo cargar la canción. Recarga la página.</p>
+
+  <section class="lyr" id="letra" aria-label="Letra">
+    <h2>Letra</h2>
+    <div id="song"></div>
+  </section>
+  <p class="foot">Te amo, gordita 🌻</p>
+</main>
+
+<audio id="au" src="ay-mariana.mp3" preload="metadata" playsinline></audio>
+
+<script>
+{
+const au=document.getElementById('au'),play=document.getElementById('play'),pi=document.getElementById('pi'),
+seek=document.getElementById('seek'),cur=document.getElementById('cur'),dur=document.getElementById('dur'),
+rep=document.getElementById('rep'),heart=document.getElementById('heart'),err=document.getElementById('err');
+const fmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const P='<path d="M8 5.5v13l11-6.5z"/>',Z='<path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z"/>';
+let drag=false;
+const paint=()=>{const d=au.duration||209,c=au.currentTime||0;if(!drag)seek.value=c;seek.max=d;seek.style.setProperty('--p',(100*(drag?seek.value:c)/d)+'%');cur.textContent=fmt(drag?seek.value:c);dur.textContent=fmt(d)};
+const state=()=>{const on=!au.paused;pi.innerHTML=on?Z:P;play.setAttribute('aria-label',on?'Pausar':'Reproducir');document.body.classList.toggle('paused',!on);if('mediaSession' in navigator)navigator.mediaSession.playbackState=on?'playing':'paused'};
+play.addEventListener('click',()=>{if(au.paused){au.play().catch(()=>{err.style.display='block'})}else au.pause()});
+document.getElementById('back').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-10)});
+document.getElementById('fwd').addEventListener('click',()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+10)});
+seek.addEventListener('input',()=>{drag=true;paint()});
+seek.addEventListener('change',()=>{au.currentTime=+seek.value;drag=false;paint()});
+rep.addEventListener('click',()=>{au.loop=!au.loop;rep.classList.toggle('on',au.loop);rep.setAttribute('aria-pressed',au.loop)});
+const setHeart=v=>{heart.classList.toggle('on',v);heart.setAttribute('aria-pressed',v)};
+try{setHeart(localStorage.getItem('mariana-heart')==='1')}catch(e){}
+heart.addEventListener('click',()=>{const v=!heart.classList.contains('on');setHeart(v);try{localStorage.setItem('mariana-heart',v?'1':'0')}catch(e){}});
+['timeupdate','loadedmetadata','durationchange'].forEach(e=>au.addEventListener(e,paint));
+['play','pause','ended'].forEach(e=>au.addEventListener(e,state));
+au.addEventListener('error',()=>{err.style.display='block'});
+if('mediaSession' in navigator){
+  const base=new URL('cover.jpg',location.href).href;
+  navigator.mediaSession.metadata=new MediaMetadata({title:'Ay, Mariana',artist:'Para Mariana · tu gordito',album:'Una canción que es solo tuya',
+    artwork:[{src:base,sizes:'800x800',type:'image/jpeg'}]});
+  const h={play:()=>au.play(),pause:()=>au.pause(),seekbackward:()=>{au.currentTime=Math.max(0,au.currentTime-10)},
+    seekforward:()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+10)},previoustrack:()=>{au.currentTime=0},
+    seekto:d=>{au.currentTime=d.seekTime}};
+  for(const k in h){try{navigator.mediaSession.setActionHandler(k,h[k])}catch(e){}}
+  au.addEventListener('timeupdate',()=>{try{if(au.duration)navigator.mediaSession.setPositionState({duration:au.duration,position:au.currentTime,playbackRate:au.playbackRate})}catch(e){}});
+}
+const pre=`Y aunque digan que estoy loco,
+que me pierdo cuando la veo,
+yo de loco tengo poco,
+lo que tengo es puro amor del bueno.`;
+const ch=`Ay, Mariana, Mariana,
+la dueña de mis ganas,
+la que con una mirada
+me tiene a sus pies sin hacer nada.
+Y que se entere el mundo entero
+que yo por ti me muero,
+que si vuelvo a nacer, mi cielo,
+te vuelvo a escoger primero.`;
+const post=`Ay, Mariana, ay, ay, ay, Mariana,
+mi girasol, mi gordita, mi mexicana.`;
+const S=[["","¡Ay, Mariana!"],
+["",`Yo que no creía en eso del destino,
+que el amor bonito era cosa de canciones,
+llegaste tú con tu sonrisa de domingo
+y me llenaste la vida de girasoles.
+Me dices "gordito" y se me olvida el mundo,
+me besas y se calma lo que duele,
+contigo una vida se me hace un segundo,
+y cada segundo contigo es para siempre.`],
+["",pre],["",ch,1],["",post,1],
+["",`¿Te acuerdas de las estrellas de madrugada,
+tirados en el parque sin pensar en nada,
+hasta que llegó la patrulla y nos echó
+y nos fuimos riendo los dos?
+Y aquella tarde que te hice buscar un tesoro,
+pista tras pista hasta llegar a mí,
+con el sol cayendo y un anillo de oro
+te pregunté y me dijiste que sí.`],
+["",pre],["",ch,1],["",post,1],
+["",`Dicen que un diamante tarda una eternidad,
+que el tiempo lo aprieta hasta hacerlo brillar,
+lo nuestro empezó antes que todo, de verdad,
+y ya nos espera el altar.
+Que se entere Madrid, que se entere el mar,
+que me voy a casar, que me voy a casar.`],
+["",ch,1],["",post+"\nTe amo, gordita.",1]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('song').innerHTML=S.map(([l,t,c])=>`<div class="sec${c?' ch':''}">${l?`<div class="lab">${esc(l)}</div>`:''}<p>${esc(t)}</p></div>`).join('');
+paint();
+}
+</script>
+</body>
+</html>
